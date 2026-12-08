@@ -13,14 +13,20 @@ const decodeBase64 = (value) => Uint8Array.from(window.atob(value), (character) 
 const readAccounts = () => {
   const stored = window.localStorage.getItem(accountsKey);
   if (!stored) return [];
-  const accounts = JSON.parse(stored);
-  if (!Array.isArray(accounts)) throw new Error("Saved accounts have an invalid format.");
-  return accounts;
+  try {
+    const accounts = JSON.parse(stored);
+    if (!Array.isArray(accounts)) throw new Error("Saved accounts have an invalid format.");
+    return accounts;
+  } catch {
+    window.localStorage.removeItem(accountsKey);
+    window.localStorage.removeItem(sessionKey);
+    throw new Error("Saved account data was invalid and has been reset.");
+  }
 };
 
 const derivePasswordHash = async (password, salt) => {
   if (!window.crypto?.subtle) {
-    throw new Error("Secure password storage is unavailable in this browser. Open the app on localhost or HTTPS.");
+    throw new Error("Secure password storage is unavailable here. Open the app on localhost or a HTTPS Vercel deployment.");
   }
   const key = await window.crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
   const hash = await window.crypto.subtle.deriveBits(

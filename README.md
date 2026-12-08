@@ -32,3 +32,26 @@ Create an account with your name, email, and any non-empty password, then sign i
 ## Quests
 
 The Quests tab opens a topic library with separate question sets for literary elements, literary devices, and mythos. Learners can create a quest and add questions to their own quests. Only the account that created a quest can manage or delete it. Quests are stored in this browser and are not shared or protected by a server-side administrator role.
+
+## Deploy to Vercel
+
+This project is ready for Vercel as a Vite single-page application.
+
+### Vercel dashboard
+
+1. Import this repository.
+2. Set **Root Directory** to `ToOwnSpace-Front`.
+3. Vercel should detect Vite automatically.
+4. Use `npm run build` as the build command and `dist` as the output directory.
+5. Deploy. The included `vercel.json` keeps SPA routes working by rewriting paths to `index.html`.
+
+### Vercel CLI
+
+```powershell
+npm install --global vercel
+cd ToOwnSpace-Front
+vercel
+vercel --prod
+```
+
+The app is deployed with HTTPS, so browser password hashing and secure browser APIs are available. Authentication and app data remain local to the browser with `localStorage`; Vercel does not provide a shared database or server-side authentication.
